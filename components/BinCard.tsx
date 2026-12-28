@@ -41,7 +41,7 @@ export default function BinCard({ bin, showPhotos, onOpen }: BinCardProps) {
       onClick={() => onOpen(bin.id)}
       className="flex flex-col border border-white/10 bg-black text-left transition hover:border-taxi focus:outline-hidden focus-visible:ring-2 focus-visible:ring-taxi"
     >
-      <div className="relative aspect-4/3 perspective-[900px]">
+      <div className="relative aspect-4/3 min-h-0 overflow-hidden bg-black perspective-[900px]">
         <div
           data-bin-face={facePhoto ? "photo" : "stripes"}
           className={`relative h-full w-full ${flipping ? "bin-flip" : ""}`}
@@ -50,7 +50,7 @@ export default function BinCard({ bin, showPhotos, onOpen }: BinCardProps) {
             <img
               src={bin.photo}
               alt={`Photo of bin ${bin.bin_number}`}
-              className="h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-contain"
             />
           ) : (
             <div className="relative h-full w-full" style={{ backgroundImage: STRIPES }}>
