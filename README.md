@@ -6,7 +6,7 @@ Stuff is a private list of the bins in your home: each bin’s number, a note, t
 [![React 19.3.0](https://img.shields.io/badge/React-19.3.0-149ECA)](https://react.dev/)
 [![TypeScript 5.9.3](https://img.shields.io/badge/TypeScript-5.9.3-3178C6)](https://www.typescriptlang.org/)
 
-Current version: 0.9.3
+Current version: 0.9.4
 
 That number matches the version next to the logo in the app. When the app version changes, update `lib/changelog.ts`, this line, the `version` field in `package.json`, and the same version in `package-lock.json` together.
 
@@ -55,7 +55,7 @@ This repository does not include a phone-store app, a Docker setup, or a hosted 
 
 **Photos**
 
-- Add one photo per bin from the bin screen. The file is saved as `bin_<number>.jpg`.
+- Add one photo per bin from the bin screen. On iPhone and iPad, **Choose file** offers Photo Library, Take Photo, and Choose File. The file is saved as `bin_<number>.jpg`.
 - Switch the home screen between **Bins** (striped cards) and **Photos** (the picture, when one exists). A bin with a photo still shows a small “Photo” mark in the striped view. The choice is remembered in that browser.
 
 **Search**
@@ -222,7 +222,7 @@ Leave this terminal open. `npm run dev` starts Next.js in development mode. When
 
 `localhost` means “this computer.” Open that address in your browser. If the terminal prints a different local address, open the address it printed. That happens when port 3000 is already taken.
 
-You are in the right place when you see the Stuff logo, a version button such as `v0.9.3`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
+You are in the right place when you see the Stuff logo, a version button such as `v0.9.4`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
 
 This command is for local use. It is not a public hosting setup.
 
@@ -297,7 +297,7 @@ Click a card.
 
 - **Bin number.** Type a positive whole number and leave the field, or press Enter. `2` is stored as `02`. If that number is already used, the page reports that the bin already exists and keeps the old number. Pressing Escape also tries to save the number and the note, then closes the panel. If the number is invalid, the panel stays open.
 - **Notes.** Type in **Notes**. The placeholder text is “What's in this bin?” The note saves when you leave the field, when you add or change an item, and when you close the panel.
-- **Photo.** Under **Photo**, choose an image. Phones can use the camera because the file input asks for the environment camera. Stuff writes the file as `bin_<number>.jpg` using the bin’s current number. Renaming the bin renames that photo file to match. The bytes are stored as you uploaded them, with a `.jpg` name, even if the original file was a PNG or another type. See [Limits, privacy, and license](#limits-privacy-and-license).
+- **Photo.** Under **Photo**, choose an image. On iPhone and iPad, the file picker offers Photo Library, Take Photo, and Choose File, so you can use a picture already on the phone or take a new one. Stuff writes the file as `bin_<number>.jpg` using the bin’s current number. Renaming the bin renames that photo file to match. The bytes are stored as you uploaded them, with a `.jpg` name, even if the original file was a PNG or another type. See [Limits, privacy, and license](#limits-privacy-and-license).
 - **Items.** Type a name in “Add an item” and press **Add** (or Enter). Use **+** and **−** to change the quantity. **−** at 1 removes the item, because a quantity of 0 deletes it. **Delete** removes that item immediately.
 
 ### Search and switch the card picture
@@ -351,7 +351,7 @@ Open the bin, click **Delete bin**, then **Confirm delete**. **Cancel** goes bac
 
 ### Read what changed between versions
 
-Click the version button (`v0.9.3` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
+Click the version button (`v0.9.4` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
 
 ### If the page says something went wrong
 
@@ -467,7 +467,7 @@ Download `Stuff-Update.zip` from the release assets on [https://github.com/nicke
 
 In the app, next to **Backup** and **Restore**, click **Update** and choose `Stuff-Update.zip`. The page asks you to confirm. It says your bins and photos stay, and that this can take several minutes. Confirm.
 
-Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, including the TypeScript tools needed to rebuild, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.3`.
+Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, including the TypeScript tools needed to rebuild, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.4`.
 
 A zip that is not a Stuff update is refused. The file has to be about 80 MB or smaller, the same size order as a backup zip.
 
@@ -509,7 +509,7 @@ The tests do not need a database, a browser, or a running server. From the proje
 npm test
 ```
 
-That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.3` is still present and matches `package.json`.
+That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.4` is still present and matches `package.json`.
 
 ```
 npm run lint
