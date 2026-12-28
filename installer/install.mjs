@@ -39,6 +39,10 @@ export function renderServiceUnit({ installDir, port, runAsStuff, userUnit }) {
     `WorkingDirectory=${installDir}`,
     `Environment=PORT=${port}`,
     "Environment=HOSTNAME=0.0.0.0",
+    // systemd's default PATH does not include the private Node install.
+    // npm and next start are `#!/usr/bin/env node`, so without this the
+    // service exits immediately and nothing listens on the chosen port.
+    `Environment=PATH=${installDir}/.node/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`,
     `ExecStart=${installDir}/.node/bin/npm run start`,
     "Restart=on-failure",
     "RestartSec=3",

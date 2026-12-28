@@ -6,7 +6,7 @@ Stuff is a private list of the bins in your home: each bin’s number, a note, t
 [![React 19.3.0](https://img.shields.io/badge/React-19.3.0-149ECA)](https://react.dev/)
 [![TypeScript 5.9.3](https://img.shields.io/badge/TypeScript-5.9.3-3178C6)](https://www.typescriptlang.org/)
 
-Current version: 0.9.0
+Current version: 0.9.1
 
 That number matches the version next to the logo in the app. When the app version changes, update `lib/changelog.ts`, this line, the `version` field in `package.json`, and the same version in `package-lock.json` together.
 
@@ -222,7 +222,7 @@ Leave this terminal open. `npm run dev` starts Next.js in development mode. When
 
 `localhost` means “this computer.” Open that address in your browser. If the terminal prints a different local address, open the address it printed. That happens when port 3000 is already taken.
 
-You are in the right place when you see the Stuff logo, a version button such as `v0.9.0`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
+You are in the right place when you see the Stuff logo, a version button such as `v0.9.1`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
 
 This command is for local use. It is not a public hosting setup.
 
@@ -351,7 +351,7 @@ Open the bin, click **Delete bin**, then **Confirm delete**. **Cancel** goes bac
 
 ### Read what changed between versions
 
-Click the version button (`v0.9.0` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
+Click the version button (`v0.9.1` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
 
 ### If the page says something went wrong
 
@@ -419,7 +419,7 @@ Then start the installer on the server and open [http://127.0.0.1:12345/](http:/
 
 A root install uses one folder, `/opt/stuff`. It contains the app, `node_modules`, `.next`, a private Node.js 22.13 or newer in `.node`, your inventory at `/opt/stuff/data/inventory.json`, and photos at `/opt/stuff/public/images`. The app creates the inventory and photo folder the first time you use them. A missing inventory file means the list is empty. The installer does not invent bins. Running it again keeps `data/` and `public/images/`.
 
-The server is `stuff.service`. It runs `npm run start` with its working directory set to `/opt/stuff`, `PORT=1234`, and `HOSTNAME=0.0.0.0`. On this computer the address is [http://127.0.0.1:1234](http://127.0.0.1:1234). Other devices on the home network use `http://` plus this computer’s LAN address plus `:1234`. There is no login. Do not forward this port to the public internet.
+The server is `stuff.service`. It runs `npm run start` with its working directory set to `/opt/stuff`, `PORT=1234`, `HOSTNAME=0.0.0.0`, and `PATH` starting with `/opt/stuff/.node/bin` so the private Node.js can run. On this computer the address is [http://127.0.0.1:1234](http://127.0.0.1:1234). Other devices on the home network use `http://` plus this computer’s LAN address plus `:1234`. There is no login. Do not forward this port to the public internet.
 
 Useful commands:
 
@@ -466,7 +466,7 @@ Download `Stuff-Update.zip` from the release assets on [https://github.com/nicke
 
 In the app, next to **Backup** and **Restore**, click **Update** and choose `Stuff-Update.zip`. The page asks you to confirm. It says your bins and photos stay, and that this can take several minutes. Confirm.
 
-Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.0`.
+Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.1`.
 
 A zip that is not a Stuff update is refused. The file has to be about 80 MB or smaller, the same size order as a backup zip.
 
@@ -507,7 +507,7 @@ The tests do not need a database, a browser, or a running server. From the proje
 npm test
 ```
 
-That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.0` is still present and matches `package.json`.
+That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.1` is still present and matches `package.json`.
 
 ```
 npm run lint

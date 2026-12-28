@@ -64,12 +64,18 @@ test("a folder with no inventory file does not gain an invented one", async () =
 test("the generated unit starts the production server in the install folder", () => {
   const unit = renderServiceUnit({
     installDir: "/opt/stuff",
-    port: 1234,
+    port: 1235,
     runAsStuff: true,
     userUnit: false,
   });
   assert.match(unit, /^WorkingDirectory=\/opt\/stuff$/m);
-  assert.match(unit, /^Environment=PORT=1234$/m);
-  assert.match(unit, /^ExecStart=.*npm run start$/m);
+  assert.match(unit, /^Environment=PORT=1235$/m);
+  assert.match(unit, /^Environment=HOSTNAME=0\.0\.0\.0$/m);
+  assert.match(
+    unit,
+    /^Environment=PATH=\/opt\/stuff\/\.node\/bin:\/usr\/local\/sbin:\/usr\/local\/bin:\/usr\/sbin:\/usr\/bin:\/sbin:\/bin$/m,
+  );
+  assert.match(unit, /^ExecStart=\/opt\/stuff\/\.node\/bin\/npm run start$/m);
   assert.equal(unit.includes("npm run dev"), false);
+  assert.equal(unit.includes("PORT=1234"), false);
 });
