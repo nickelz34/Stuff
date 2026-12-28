@@ -395,10 +395,10 @@ export default function BinDetail({ bin, onClose, onChanged }: BinDetailProps) {
                 {bin.items.map((item) => (
                   <li
                     key={item.id}
-                    className="flex items-center gap-2 border border-white/10 bg-black px-2 py-2"
+                    className="flex items-start gap-2 border border-white/10 bg-black px-2 py-2"
                   >
-                    <span className="min-w-0 flex-1 truncate text-sm">{item.name}</span>
-                    <div className="flex items-center border border-white/15">
+                    <span className="min-w-0 flex-1 break-words text-sm">{item.name}</span>
+                    <div className="flex shrink-0 items-center border border-white/15">
                       <button
                         type="button"
                         disabled={busy}
@@ -427,7 +427,7 @@ export default function BinDetail({ bin, onClose, onChanged }: BinDetailProps) {
                       type="button"
                       disabled={busy}
                       onClick={() => void run(() => deleteItem(bin.id, item.id))}
-                      className="px-2 py-1 text-xs font-bold uppercase tracking-wider text-white/70"
+                      className="shrink-0 px-2 py-1 text-xs font-bold uppercase tracking-wider text-white/70"
                     >
                       Delete
                     </button>
