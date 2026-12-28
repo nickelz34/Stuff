@@ -356,7 +356,6 @@ export default function BinDetail({ bin, onClose, onChanged }: BinDetailProps) {
               <input
                 type="file"
                 accept="image/*"
-                capture="environment"
                 disabled={busy}
                 onChange={(event) => {
                   const file = event.target.files?.[0];
