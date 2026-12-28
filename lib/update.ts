@@ -174,7 +174,10 @@ async function installAndBuild(cwd: string) {
   const npm = await npmBinary(cwd);
   const env = npmEnv(npm);
   try {
-    await run(npm, ["install"], { cwd, env });
+    // next start sets NODE_ENV=production. npm then skips devDependencies,
+    // including typescript. Next only reads tsconfig paths when typescript is
+    // installed, so the rebuild fails with Can't resolve '@/...'.
+    await run(npm, npmInstallArgs(), { cwd, env: npmInstallEnv(env) });
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     throw new UpdateError("Could not install packages.", 500);
@@ -185,6 +188,14 @@ async function installAndBuild(cwd: string) {
     console.error(error instanceof Error ? error.message : error);
     throw new UpdateError("Could not build Stuff.", 500);
   }
+}
+
+export function npmInstallArgs(): string[] {
+  return ["install", "--include=dev"];
+}
+
+export function npmInstallEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return { ...env, NODE_ENV: "development" };
 }
 
 function npmEnv(npm: string): NodeJS.ProcessEnv {

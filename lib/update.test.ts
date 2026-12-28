@@ -4,7 +4,14 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { strToU8, unzipSync, zipSync } from "fflate";
-import { UPDATE_MANIFEST, UpdateError, applyUpdateArchive, buildUpdateZip } from "./update.ts";
+import {
+  UPDATE_MANIFEST,
+  UpdateError,
+  applyUpdateArchive,
+  buildUpdateZip,
+  npmInstallArgs,
+  npmInstallEnv,
+} from "./update.ts";
 
 async function write(file: string, contents: string | Uint8Array) {
   await mkdir(path.dirname(file), { recursive: true });
@@ -38,6 +45,25 @@ test("the update zip excludes node_modules, .next, data, and public/images", asy
     app: "stuff",
     version: "0.9.0",
   });
+});
+
+test("the update zip keeps tsconfig and jsconfig so @/ aliases resolve", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "stuff-zip-alias-"));
+  await write(path.join(root, "package.json"), JSON.stringify({ name: "stuff", version: "0.9.3" }));
+  await write(path.join(root, "tsconfig.json"), JSON.stringify({ compilerOptions: { paths: { "@/*": ["./*"] } } }));
+  await write(path.join(root, "jsconfig.json"), JSON.stringify({ compilerOptions: { paths: { "@/*": ["./*"] } } }));
+  await write(path.join(root, "app", "page.tsx"), "export default function Page(){return null}\n");
+
+  const packed = unzipSync(await buildUpdateZip(root));
+  assert.equal("tsconfig.json" in packed, true);
+  assert.equal("jsconfig.json" in packed, true);
+});
+
+test("update installs keep TypeScript so Next can read tsconfig paths", () => {
+  assert.deepEqual(npmInstallArgs(), ["install", "--include=dev"]);
+  const env = npmInstallEnv({ NODE_ENV: "production", PATH: "/opt/stuff/.node/bin" });
+  assert.equal(env.NODE_ENV, "development");
+  assert.equal(env.PATH, "/opt/stuff/.node/bin");
 });
 
 test("applying the zip keeps inventory and photo bytes and adds app files", async () => {
