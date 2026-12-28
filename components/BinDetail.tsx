@@ -338,15 +338,15 @@ export default function BinDetail({ bin, onClose, onChanged }: BinDetailProps) {
           className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-y-contain px-4 py-4"
         >
           <div className="space-y-3">
-            <div className="aspect-4/3 overflow-hidden border border-white/10 bg-black">
+            <div className="flex max-h-[min(52dvh,26rem)] items-center justify-center overflow-hidden border border-white/10 bg-black">
               {bin.photo ? (
                 <img
                   src={bin.photo}
                   alt={`Photo of bin ${bin.bin_number}`}
-                  className="h-full w-full object-cover"
+                  className="max-h-[min(52dvh,26rem)] w-full object-contain"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center text-sm uppercase tracking-[0.2em] text-white/40">
+                <div className="flex aspect-4/3 w-full items-center justify-center text-sm uppercase tracking-[0.2em] text-white/40">
                   No photo
                 </div>
               )}

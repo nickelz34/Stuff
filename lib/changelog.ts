@@ -9,6 +9,13 @@ export type ChangelogEntry = {
 // package.json "version" must match APP_VERSION. lib/changelog.test.ts checks that.
 export const changelog: readonly ChangelogEntry[] = [
   {
+    version: "0.9.5",
+    releasedAt: "2026-12-27T22:01:42-06:00",
+    changes: [
+      "Bin photos show in full on the home grid and in the bin screen.",
+    ],
+  },
+  {
     version: "0.9.4",
     releasedAt: "2026-12-27T21:46:00-06:00",
     changes: [
