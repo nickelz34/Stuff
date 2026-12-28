@@ -6,7 +6,7 @@ Stuff is a private list of the bins in your home: each bin’s number, a note, t
 [![React 19.3.0](https://img.shields.io/badge/React-19.3.0-149ECA)](https://react.dev/)
 [![TypeScript 5.9.3](https://img.shields.io/badge/TypeScript-5.9.3-3178C6)](https://www.typescriptlang.org/)
 
-Current version: 0.9.1
+Current version: 0.9.2
 
 That number matches the version next to the logo in the app. When the app version changes, update `lib/changelog.ts`, this line, the `version` field in `package.json`, and the same version in `package-lock.json` together.
 
@@ -49,7 +49,7 @@ This repository does not include a phone-store app, a Docker setup, or a hosted 
 
 **Items**
 
-- Add an item by name. It starts at a quantity of 1. A blank name is ignored.
+- Add an item by name. It starts at a quantity of 1. A blank name is ignored. A long name wraps onto more lines so the whole name stays visible.
 - Increase or decrease the quantity. At 0, the item is removed. There is also a **Delete** button on each item.
 - On a phone, the keyboard stays open after **Add** so you can type the next item.
 
@@ -222,7 +222,7 @@ Leave this terminal open. `npm run dev` starts Next.js in development mode. When
 
 `localhost` means “this computer.” Open that address in your browser. If the terminal prints a different local address, open the address it printed. That happens when port 3000 is already taken.
 
-You are in the right place when you see the Stuff logo, a version button such as `v0.9.1`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
+You are in the right place when you see the Stuff logo, a version button such as `v0.9.2`, a **+ Bin** button, and either your bins or the text “No bins yet. Add one to start.”
 
 This command is for local use. It is not a public hosting setup.
 
@@ -351,7 +351,7 @@ Open the bin, click **Delete bin**, then **Confirm delete**. **Cancel** goes bac
 
 ### Read what changed between versions
 
-Click the version button (`v0.9.1` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
+Click the version button (`v0.9.2` in this version). The dialog lists changes from `lib/changelog.ts`. Close it when you are done. Escape closes it too.
 
 ### If the page says something went wrong
 
@@ -466,7 +466,7 @@ Download `Stuff-Update.zip` from the release assets on [https://github.com/nicke
 
 In the app, next to **Backup** and **Restore**, click **Update** and choose `Stuff-Update.zip`. The page asks you to confirm. It says your bins and photos stay, and that this can take several minutes. Confirm.
 
-Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.1`.
+Stuff copies the new app files into the folder the server was started from. It keeps `data/` and `public/images/` as they are, including a missing inventory file. It does not invent bins. Then it installs packages, builds, and restarts. If `stuff.service` is installed, it restarts that service. Reload the page after it comes back. The version button should show the new version, such as `v0.9.2`.
 
 A zip that is not a Stuff update is refused. The file has to be about 80 MB or smaller, the same size order as a backup zip.
 
@@ -507,7 +507,7 @@ The tests do not need a database, a browser, or a running server. From the proje
 npm test
 ```
 
-That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.1` is still present and matches `package.json`.
+That runs Node’s built-in test runner on `lib/changelog.test.ts`, `lib/backup.test.ts`, `lib/inventory-db.test.ts`, `lib/update.test.ts`, and `installer/install.test.mjs`. One changelog test reads this README and checks that the line `Current version: 0.9.2` is still present and matches `package.json`.
 
 ```
 npm run lint
